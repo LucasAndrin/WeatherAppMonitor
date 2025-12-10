@@ -31,13 +31,24 @@ class HomeScreen extends ConsumerWidget {
             ),
 
             const SizedBox(height: 40),
-
-            const Text(
-              "📟 Monitoramento do Notebook",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.laptop,
+                  size: 28,
+                ),
+                SizedBox(width: 10),
+                Text(
+                  "Monitoramento do Notebook",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 20),
-
             const MonitorComponent(),
           ],
         ),
