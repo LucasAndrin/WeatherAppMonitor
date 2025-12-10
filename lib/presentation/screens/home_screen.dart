@@ -16,11 +16,15 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Weather App"),
         centerTitle: true,
+        elevation: 2,
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -31,23 +35,26 @@ class HomeScreen extends ConsumerWidget {
             ),
 
             const SizedBox(height: 40),
-            const Row(
+
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.laptop,
                   size: 28,
+                  color: isDark ? Colors.blue[200] : Colors.blueGrey[700],
                 ),
-                SizedBox(width: 10),
-                Text(
+                const SizedBox(width: 10),
+                const Text(
                   "Monitoramento do Notebook",
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
             ),
+
             const SizedBox(height: 20),
             const MonitorComponent(),
           ],
