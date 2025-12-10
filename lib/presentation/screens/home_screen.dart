@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:weather_app/presentation/state/weather_provider.dart';
+
+import 'package:weather_app/presentation/components/weather_component.dart';
+import 'package:weather_app/presentation/components/monitor_component.dart';
 
 class HomeScreen extends ConsumerWidget {
   final double latitude;
@@ -14,50 +16,30 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final weatherAsync = ref.watch(weatherProvider((latitude, longitude)));
-
     return Scaffold(
       appBar: AppBar(
         title: const Text("Weather App"),
         centerTitle: true,
       ),
-      body: weatherAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        error: (err, stack) => Center(
-          child: Text(
-            "Erro: $err",
-            style: const TextStyle(color: Colors.red),
-          ),
-        ),
-        data: (weather) => Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.cloud, size: 100, color: Colors.blue.shade400),
-              const SizedBox(height: 20),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            WeatherComponent(
+              latitude: latitude,
+              longitude: longitude,
+            ),
 
-              Text(
-                "${weather.temperature}°C",
-                style: const TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 20),
+            const SizedBox(height: 40),
 
-              Card(
-                elevation: 4,
-                child: ListTile(
-                  leading: const Icon(Icons.air),
-                  title: const Text("Velocidade do vento"),
-                  trailing: Text("${weather.windSpeed} m/s"),
-                ),
-              ),
-            ],
-          ),
+            const Text(
+              "📟 Monitoramento do Notebook",
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 20),
+
+            const MonitorComponent(),
+          ],
         ),
       ),
     );

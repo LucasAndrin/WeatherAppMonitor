@@ -9,10 +9,10 @@ class WeatherApiService {
     required double longitude,
   }) async {
     final uri = Uri.parse(
-      "${ApiEndpoints.baseUrl}?latitude=$latitude&longitude=$longitude&current_weather=true",
+      "${ApiEndpoints.apiOpenMeteoUrl}?latitude=$latitude&longitude=$longitude&current_weather=true",
     );
 
-    print("${ApiEndpoints.baseUrl}?latitude=$latitude&longitude=$longitude&current_weather=true");
+    print("${ApiEndpoints.apiOpenMeteoUrl}?latitude=$latitude&longitude=$longitude&current_weather=true");
 
     final response = await http.get(uri);
 
